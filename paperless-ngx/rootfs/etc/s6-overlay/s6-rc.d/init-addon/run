@@ -35,6 +35,14 @@ PAPERLESS_TIKA_GOTENBERG_ENDPOINT="http://${REPO_SLUG}-tika-gotenberg:3000"
 bashio::log.info "Tika endpoint resolved to ${PAPERLESS_TIKA_ENDPOINT}"
 PAPERLESS_TIKA_ENABLED=$(bashio::config 'tika_gotenberg')
 
+# Database configuration
+PAPERLESS_DB_ENGINE=$(bashio::config 'db_engine')
+PAPERLESS_DB_HOST=$(bashio::config 'db_host')
+PAPERLESS_DB_PORT=$(bashio::config 'db_port')
+PAPERLESS_DB_NAME=$(bashio::config 'db_name')
+PAPERLESS_DB_USER=$(bashio::config 'db_user')
+PAPERLESS_DB_PASSWORD=$(bashio::config 'db_password')
+
 #FIX Bolean values
 [[ "$PAPERLESS_CONSUMER_ENABLE_BARCODES" == "null" || -z "$PAPERLESS_CONSUMER_ENABLE_BARCODES" ]] && PAPERLESS_CONSUMER_ENABLE_BARCODES=false
 [[ "$PAPERLESS_CONSUMER_ENABLE_ASN_BARCODE" == "null" || -z "$PAPERLESS_CONSUMER_ENABLE_ASN_BARCODE" ]] && PAPERLESS_CONSUMER_ENABLE_ASN_BARCODE=false
@@ -99,6 +107,14 @@ export PAPERLESS_TIKA_ENDPOINT
 export PAPERLESS_TIKA_GOTENBERG_ENDPOINT
 export PAPERLESS_TIKA_ENABLED
 
+# Export database variables
+export PAPERLESS_DB_ENGINE
+export PAPERLESS_DB_HOST
+export PAPERLESS_DB_PORT
+export PAPERLESS_DB_NAME
+export PAPERLESS_DB_USER
+export PAPERLESS_DB_PASSWORD
+
 echo -n "${PAPERLESS_URL}" > /var/run/s6/container_environment/PAPERLESS_URL
 echo -n "${PAPERLESS_FILENAME_FORMAT}" > /var/run/s6/container_environment/PAPERLESS_FILENAME_FORMAT
 echo -n "${PAPERLESS_OCR_LANGUAGE}" > /var/run/s6/container_environment/PAPERLESS_OCR_LANGUAGE
@@ -120,6 +136,14 @@ echo -n "${PAPERLESS_HTTP_REMOTE_USER_HEADER_NAME}" > /var/run/s6/container_envi
 echo -n "${PAPERLESS_TIKA_ENDPOINT}" > /var/run/s6/container_environment/PAPERLESS_TIKA_ENDPOINT
 echo -n "${PAPERLESS_TIKA_GOTENBERG_ENDPOINT}" > /var/run/s6/container_environment/PAPERLESS_TIKA_GOTENBERG_ENDPOINT
 echo -n "${PAPERLESS_TIKA_ENABLED}" > /var/run/s6/container_environment/PAPERLESS_TIKA_ENABLED
+
+# Write database variables to s6 environment
+echo -n "${PAPERLESS_DB_ENGINE}" > /var/run/s6/container_environment/PAPERLESS_DB_ENGINE
+echo -n "${PAPERLESS_DB_HOST}" > /var/run/s6/container_environment/PAPERLESS_DB_HOST
+echo -n "${PAPERLESS_DB_PORT}" > /var/run/s6/container_environment/PAPERLESS_DB_PORT
+echo -n "${PAPERLESS_DB_NAME}" > /var/run/s6/container_environment/PAPERLESS_DB_NAME
+echo -n "${PAPERLESS_DB_USER}" > /var/run/s6/container_environment/PAPERLESS_DB_USER
+echo -n "${PAPERLESS_DB_PASSWORD}" > /var/run/s6/container_environment/PAPERLESS_DB_PASSWORD
 
 # Load user-provided Paperless configuration if it exists
 CONF_FILE="/config/paperless.conf"

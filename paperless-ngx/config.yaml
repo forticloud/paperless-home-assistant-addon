@@ -36,6 +36,13 @@ options:
   keyfile: privkey.pem
   ingress_auth: false
   tika_gotenberg: false
+  # Database configuration (postgresql, mysql, or sqlite)
+  db_engine: "postgresql"
+  db_host: "mariadb"
+  db_port: 3306
+  db_name: "paperless"
+  db_user: "paperless"
+  db_password: ""
 schema:
   url: str?
   csrf_allowed:
@@ -59,3 +66,10 @@ schema:
   tika_gotenberg: bool
   x_forwarded_host_no_port: bool?
   locales: str?
+  # Database configuration
+  db_engine: "postgresql|mysql|sqlite"?
+  db_host: str?
+  db_port: int?
+  db_name: str?
+  db_user: str?
+  db_password: str?
